@@ -8,11 +8,10 @@ import { HeaderComponent } from '../header/header.component';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  standalone: true,
-  selector: 'app-product-table',
-  templateUrl: './product-table.component.html',
-  styleUrls: ['./product-table.component.css'],
-  imports: [CommonModule, RouterModule, HeaderComponent, FormsModule],
+    selector: 'app-product-table',
+    templateUrl: './product-table.component.html',
+    styleUrls: ['./product-table.component.css'],
+    imports: [CommonModule, RouterModule, HeaderComponent, FormsModule]
 })
 export class ProductTableComponent implements OnInit {
   private productService = inject(ProductService);
