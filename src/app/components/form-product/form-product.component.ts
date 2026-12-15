@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import {
   FormBuilder,
   FormGroup,
@@ -17,7 +17,7 @@ import { map, of, delay } from 'rxjs';
     selector: 'app-form-product',
     templateUrl: './form-product.component.html',
     styleUrls: ['./form-product.component.css'],
-    imports: [CommonModule, ReactiveFormsModule]
+    imports: [ReactiveFormsModule]
 })
 export class FormProductComponent {
   productForm: FormGroup;
