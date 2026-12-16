@@ -8,5 +8,13 @@ export interface ProductDto {
   date_revision: string;
 }
 
-/** Cuerpo de un `206`: la API rechazó los datos y devuelve `{ campo: mensaje }`. */
-export type FieldErrorsDto = Record<string, string>;
+/** Respuesta de `GET /products`. */
+export interface ProductListResponseDto {
+  data: ProductDto[];
+}
+
+/** Cuerpo de un `400` por validación: un elemento por campo inválido. */
+export interface ValidationErrorResponseDto {
+  message?: string;
+  errors?: { property: string }[];
+}
