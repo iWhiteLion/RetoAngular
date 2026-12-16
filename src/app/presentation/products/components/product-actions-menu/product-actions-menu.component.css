@@ -1,0 +1,50 @@
+:host {
+  display: inline-block;
+}
+
+.menu__trigger {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu__trigger:hover,
+.menu__trigger[aria-expanded='true'] {
+  background-color: var(--color-secondary);
+}
+
+.menu__list {
+  position: fixed;
+  z-index: 100;
+  min-width: 8rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+}
+
+.menu__item {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.menu__item:hover,
+.menu__item:focus-visible {
+  background-color: var(--color-background);
+}
+
+.menu__item--danger {
+  color: var(--color-error);
+}

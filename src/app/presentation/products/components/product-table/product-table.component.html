@@ -1,0 +1,32 @@
+<table aria-label="Tabla de productos registrados">
+  <thead>
+    <tr>
+      <th scope="col">Logo</th>
+      <th scope="col">ID</th>
+      <th scope="col">Nombre del producto</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Fecha de Liberación</th>
+      <th scope="col">Fecha de Revisión</th>
+      <th scope="col" class="table__actions"><span class="visually-hidden">Acciones</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products(); track product.id) {
+      <tr>
+        <td class="table__logo"><app-product-avatar [logo]="product.logo" [name]="product.name" /></td>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.date_release | isoDate }}</td>
+        <td>{{ product.date_revision | isoDate }}</td>
+        <td class="table__actions">
+          <app-product-actions-menu
+            [productName]="product.name"
+            (edit)="edit.emit(product)"
+            (delete)="delete.emit(product)"
+          />
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

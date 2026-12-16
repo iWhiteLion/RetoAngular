@@ -1,0 +1,24 @@
+<button
+  #trigger
+  type="button"
+  class="menu__trigger"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="position() !== null"
+  [attr.aria-label]="'Acciones para ' + productName()"
+  (click)="toggle()"
+>
+  <span aria-hidden="true">⋮</span>
+</button>
+
+@if (position(); as pos) {
+  <ul class="menu__list" role="menu" [style.top.px]="pos.top" [style.right.px]="pos.right">
+    <li role="none">
+      <button type="button" role="menuitem" class="menu__item" (click)="select('edit')">Editar</button>
+    </li>
+    <li role="none">
+      <button type="button" role="menuitem" class="menu__item menu__item--danger" (click)="select('delete')">
+        Eliminar
+      </button>
+    </li>
+  </ul>
+}

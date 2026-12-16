@@ -1,0 +1,64 @@
+<section class="table-container">
+  <div class="actions">
+    <label class="visually-hidden" for="search">Buscar productos</label>
+    <input
+      id="search"
+      class="search-input"
+      type="search"
+      placeholder="Buscar productos..."
+      autocomplete="off"
+      [value]="searchTerm()"
+      (input)="onSearch($event)"
+    />
+
+    <div class="actions__right">
+      <label class="visually-hidden" for="page-size">Cantidad de registros</label>
+      <select id="page-size" class="items-per-page-select" [value]="pageSize()" (change)="onPageSizeChange($event)">
+        @for (option of pageSizeOptions; track option) {
+          <option [value]="option" [selected]="option === pageSize()">{{ option }} Registros</option>
+        }
+      </select>
+      <a class="btn btn--primary btn-add" routerLink="/productos/nuevo">+ Agregar Producto</a>
+    </div>
+  </div>
+
+  <h2 class="title">Productos Registrados</h2>
+
+  @if (store.loading()) {
+    <app-product-table-skeleton [rows]="pageSize()" />
+  } @else if (store.hasError()) {
+    <div class="state state--error" role="alert">
+      <p>No pudimos cargar los productos. {{ loadErrorMessage() }}</p>
+      <button type="button" class="btn btn--secondary" (click)="retry()">Reintentar</button>
+    </div>
+  } @else if (visibleProducts().length === 0) {
+    <p class="state info-flag">
+      @if (searchTerm()) {
+        No se encontraron productos para "{{ searchTerm() }}".
+      } @else {
+        Aún no hay productos registrados.
+      }
+    </p>
+  } @else {
+    <div class="card__scroll">
+      <app-product-table
+        [products]="visibleProducts()"
+        (edit)="onEdit($event)"
+        (delete)="onDeleteRequest($event)"
+      />
+    </div>
+  }
+
+  <footer class="card__footer">
+    <span>{{ visibleProducts().length }} Resultados</span>
+  </footer>
+</section>
+
+@if (productToDelete(); as product) {
+  <app-confirm-dialog
+    [message]="'¿Estás seguro de eliminar el producto ' + product.name + '?'"
+    [busy]="deleting()"
+    (confirmed)="confirmDelete(product)"
+    (cancelled)="cancelDelete()"
+  />
+}

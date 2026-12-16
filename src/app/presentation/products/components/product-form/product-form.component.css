@@ -1,0 +1,93 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 20px;
+}
+
+.styled-form input {
+  padding: 10px 12px;
+  border: 2px solid #b1b1b1;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+.styled-form input:focus {
+  border-color: #002147;
+}
+
+.styled-form input[readonly] {
+  background-color: #f0f0f0;
+  color: #777;
+  pointer-events: none;
+}
+
+.styled-form input:disabled {
+  background-color: #f0f0f0;
+  color: #777;
+}
+
+/* Estado de error del campo: borde rojo + mensaje (según el enunciado). */
+.form-field--invalid input,
+.form-field--invalid input:focus {
+  border-color: red;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.buttons button {
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.buttons button[type='button'] {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.buttons button[type='button']:hover:not(:disabled) {
+  background-color: #c0c0c0;
+}
+
+.buttons button[type='submit'] {
+  background-color: #ffcc00;
+  color: #002147;
+}
+
+.buttons button[type='submit']:hover:not(:disabled) {
+  background-color: #e6b800;
+}
+
+.general-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 7px;
+  margin: 7px 0 20px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.general-error p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

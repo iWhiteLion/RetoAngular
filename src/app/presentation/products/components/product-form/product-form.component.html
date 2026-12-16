@@ -1,0 +1,48 @@
+<form class="styled-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (submitted() && form.invalid) {
+    <div class="general-error" role="alert">
+      <p>Por favor, llene todos los campos necesarios correctamente.</p>
+    </div>
+  }
+
+  <div class="form-grid">
+    <app-form-field label="ID" fieldId="id" [control]="form.controls.id" [required]="true">
+      <input id="id" formControlName="id" placeholder="Ej. trj-crd" autocomplete="off" />
+    </app-form-field>
+
+    <app-form-field label="Nombre del Producto" fieldId="name" [control]="form.controls.name" [required]="true">
+      <input id="name" formControlName="name" placeholder="Ej. Tarjeta Platinum" autocomplete="off" />
+    </app-form-field>
+
+    <app-form-field label="Descripción" fieldId="description" [control]="form.controls.description" [required]="true">
+      <input id="description" formControlName="description" placeholder="Ej. Tarjeta Débito Jóvenes" autocomplete="off" />
+    </app-form-field>
+
+    <app-form-field label="Logo (URL)" fieldId="logo" [control]="form.controls.logo" [required]="true">
+      <input id="logo" formControlName="logo" type="url" placeholder="https://..." autocomplete="off" />
+    </app-form-field>
+
+    <app-form-field
+      label="Fecha de Liberación"
+      fieldId="date_release"
+      [control]="form.controls.date_release"
+      [required]="true"
+    >
+      <input id="date_release" formControlName="date_release" type="date" />
+    </app-form-field>
+
+    <app-form-field
+      label="Fecha de Revisión"
+      fieldId="date_revision"
+      [control]="form.controls.date_revision"
+      [required]="true"
+    >
+      <input id="date_revision" formControlName="date_revision" type="date" readonly tabindex="-1" />
+    </app-form-field>
+  </div>
+
+  <div class="buttons">
+    <button type="button" [disabled]="saving()" (click)="onReset()">Reiniciar</button>
+    <button type="submit" [disabled]="saving()">{{ isEdit() ? 'Actualizar' : 'Agregar' }}</button>
+  </div>
+</form>
