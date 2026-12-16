@@ -19,7 +19,13 @@
         <td>{{ product.description }}</td>
         <td>{{ product.date_release | isoDate }}</td>
         <td>{{ product.date_revision | isoDate }}</td>
-        <td class="table__actions"></td>
+        <td class="table__actions">
+          <app-product-actions-menu
+            [productName]="product.name"
+            (edit)="edit.emit(product)"
+            (delete)="delete.emit(product)"
+          />
+        </td>
       </tr>
     }
   </tbody>

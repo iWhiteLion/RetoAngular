@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { Product } from '../../../../domain/models/product.model';
 import { filterProducts } from '../../../../domain/rules/product.rules';
 import { toUserMessage } from '../../../shared/errors/error-message';
 import { ProductTableSkeletonComponent } from '../../components/product-table-skeleton/product-table-skeleton.component';
@@ -17,6 +18,7 @@ export const PAGE_SIZE_OPTIONS = [5, 10, 20] as const;
 })
 export class ProductListPage implements OnInit {
   protected readonly store = inject(ProductStore);
+  private readonly router = inject(Router);
 
   protected readonly pageSizeOptions = PAGE_SIZE_OPTIONS;
   protected readonly searchTerm = signal('');
@@ -46,6 +48,10 @@ export class ProductListPage implements OnInit {
 
   protected retry(): void {
     this.store.load();
+  }
+
+  protected onEdit(product: Product): void {
+    this.router.navigate(['/productos', product.id, 'editar']);
   }
 
 }

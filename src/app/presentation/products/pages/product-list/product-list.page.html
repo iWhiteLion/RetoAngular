@@ -41,7 +41,7 @@
     </p>
   } @else {
     <div class="card__scroll">
-      <app-product-table [products]="visibleProducts()" />
+      <app-product-table [products]="visibleProducts()" (edit)="onEdit($event)" />
     </div>
   }
 
