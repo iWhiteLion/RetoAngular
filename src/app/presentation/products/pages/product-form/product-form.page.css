@@ -1,0 +1,27 @@
+.card {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card__title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 22px;
+  color: #002147;
+}
+
+.card__loading {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+}

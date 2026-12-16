@@ -98,8 +98,8 @@ select {
   color: var(--color-text-muted);
 }
 
-.input--invalid,
-.input--invalid:focus {
+.form-field--invalid .input,
+.form-field--invalid .input:focus {
   border-color: var(--color-error);
 }
 

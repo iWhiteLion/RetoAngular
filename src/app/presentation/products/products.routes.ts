@@ -1,5 +1,8 @@
 import { Routes } from '@angular/router';
 
+const loadFormPage = () =>
+  import('./pages/product-form/product-form.page').then((m) => m.ProductFormPage);
+
 export const PRODUCTS_ROUTES: Routes = [
   {
     path: '',
@@ -7,12 +10,6 @@ export const PRODUCTS_ROUTES: Routes = [
     loadComponent: () =>
       import('./pages/product-list/product-list.page').then((m) => m.ProductListPage),
   },
-  {
-    path: 'nuevo',
-    title: 'Agregar producto',
-    loadComponent: () =>
-      import('../../components/form-product/form-product.component').then(
-        (m) => m.FormProductComponent,
-      ),
-  },
+  { path: 'nuevo', title: 'Agregar producto', loadComponent: loadFormPage },
+  { path: ':id/editar', title: 'Editar producto', loadComponent: loadFormPage },
 ];

@@ -1,0 +1,9 @@
+<section class="card">
+  <h1 class="card__title">{{ isEdit() ? 'Editar Producto' : 'Formulario de Registro' }}</h1>
+
+  @if (loading()) {
+    <p class="card__loading" role="status">Cargando producto…</p>
+  } @else if (!isEdit() || product()) {
+    <app-product-form [product]="product()" [saving]="saving()" (save)="onSave($event)" />
+  }
+</section>
