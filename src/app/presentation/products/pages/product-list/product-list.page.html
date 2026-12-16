@@ -41,7 +41,11 @@
     </p>
   } @else {
     <div class="card__scroll">
-      <app-product-table [products]="visibleProducts()" (edit)="onEdit($event)" />
+      <app-product-table
+        [products]="visibleProducts()"
+        (edit)="onEdit($event)"
+        (delete)="onDeleteRequest($event)"
+      />
     </div>
   }
 
@@ -49,3 +53,12 @@
     <span>{{ visibleProducts().length }} Resultados</span>
   </footer>
 </section>
+
+@if (productToDelete(); as product) {
+  <app-confirm-dialog
+    [message]="'¿Estás seguro de eliminar el producto ' + product.name + '?'"
+    [busy]="deleting()"
+    (confirmed)="confirmDelete(product)"
+    (cancelled)="cancelDelete()"
+  />
+}

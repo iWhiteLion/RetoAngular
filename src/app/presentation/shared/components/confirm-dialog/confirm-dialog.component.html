@@ -1,0 +1,11 @@
+<dialog #dialog class="dialog" aria-labelledby="confirm-dialog-message" (cancel)="onNativeCancel($event)">
+  <p id="confirm-dialog-message" class="dialog__message">{{ message() }}</p>
+  <div class="dialog__actions">
+    <button type="button" class="btn btn--secondary" [disabled]="busy()" (click)="cancelled.emit()">
+      {{ cancelLabel() }}
+    </button>
+    <button type="button" class="btn btn--primary" [disabled]="busy()" (click)="confirmed.emit()">
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</dialog>
