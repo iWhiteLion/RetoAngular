@@ -1,115 +1,128 @@
-<<<<<<< HEAD
-# Reto_Angular
-=======
-# Reto Angular
+# Reto Angular – Productos Financieros
 
-Reto realizado en base al Seniority de Junior "Generar una aplicación frontend para cumplir las funcionalidades: F1, F2, F3, no es mandatorio funcionalidades: F4, F5, F6."
-Con un agregado de la funcionalidad F4 con sus respectivas validaciones.
+Aplicación para administrar los productos financieros del banco: listado, búsqueda, creación, edición y eliminación.
+Resuelve el ejercicio técnico para el perfil **Senior** (funcionalidades F1 a F6).
 
-# Funcionalidades
+## Stack
 
-# F1. Listado de productos financieros: 
-  Se requiere una aplicación para visualizar los diferentes productos financieros ofertados por la Institución Banco Pichincha cargados de una API. Realizar la maquetación en base al diseño D1.
+- **Angular 21**: componentes standalone, signals, control flow (`@if`/`@for`) y detección de cambios **zoneless**
+- **TypeScript 5.9** en modo `strict`
+- **Jest 30** + `jest-preset-angular` para las pruebas unitarias
+- **CSS propio**, sin frameworks de estilos ni de componentes
 
-# F2. búsqueda de productos financieros:
-  Se requiere realizar búsqueda de los productos financieros mediante un campo de texto. Realizar la maquetación en base al diseño D1.
+## Cómo ejecutarlo
 
-# F3. Cantidad de registros:
- Se requiere que se muestre la cantidad de resultados mostrados en el listado y un select que permita seleccionar la cantidad de registros a mostrar debe contener los siguientes valores: 5, 10 y 20. Realizar la maquetación en base al diseño D1.
+Requisitos: Node.js 20.19 o superior.
 
-# F4. Agregar producto:
-  Se requiere la implementación un botón de “Agregar” para navegar al formulario de registro, el formulario debe permitir la creación de un producto mediante un botón “Agregar” y debe permitir la limpieza del formulario      mediante un botón de “Reiniciar”. Realizar la maquetación del formulario base al diseño D2 y de la ubicación del botón principal en base a diseño D3
+```bash
+npm install
 
-# Estructura del proyecto
-```
-└─src
-  │   index.html
-  │   main.ts
-  │   styles.css
-  │
-  └───app
-      │   app.component.css
-      │   app.component.html
-      │   app.component.spec.ts
-      │   app.component.ts
-      │   app.config.ts
-      │   app.routes.ts
-      │
-      ├───api
-      │       api.service.ts
-      │
-      ├───components
-      │   ├───form-product
-      │   │       form-product.component.css
-      │   │       form-product.component.html        
-      │   │       form-product.component.spec.ts     
-      │   │       form-product.component.ts
-      │   │
-      │   ├───header
-      │   │       header.component.css
-      │   │       header.component.html
-      │   │       header.component.spec.ts
-      │   │       header.component.ts
-      │   │
-      │   └───product-table
-      │           product-table.component.css        
-      │           product-table.component.html       
-      │           product-table.component.spec.ts    
-      │           product-table.component.ts
-      │
-      ├───models
-      │       product.model.ts
-      │
-      ├───pages
-      └───services
-              product.service.spec.ts
-              product.service.ts
+# 1. Backend local (http://localhost:3002/bp/products)
+npm run mock
+
+# 2. En otra terminal: la aplicación (http://localhost:4200)
+npm start
 ```
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.7.
+> La API del enunciado (`tribu-ti-staffing-desarrollo-...azurefd.net`) responde `503`, así que el proyecto
+> incluye en `mock-server/` un backend Node sin dependencias que replica su contrato: mismos endpoints, header
+> `authorId` y códigos `200`, `206`, `400`, `401` y `404`. Para usar otra API basta con cambiar `apiUrl` en
+> `src/environments/environment.ts`.
 
-## Development server
+## Pruebas
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```bash
+npm test               # ejecuta las pruebas
+npm run test:coverage  # pruebas + reporte de cobertura (coverage/index.html)
+```
 
-## Code scaffolding
+`jest.config.js` exige un mínimo de 70 % de cobertura. Hoy está en **100 %** de sentencias, ramas, funciones y líneas.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Funcionalidades
 
-## Build
+| # | Funcionalidad | Implementación |
+|---|---|---|
+| F1 | Listado de productos | `ProductListPage` + `ProductTableComponent` (diseño D1) |
+| F2 | Búsqueda | Filtro por id, nombre o descripción (regla del dominio `filterProducts`) |
+| F3 | Cantidad de registros | Selector 5/10/20 y contador "N Resultados" |
+| F4 | Agregar producto | `ProductFormComponent` con validaciones síncronas y asíncronas (D2) |
+| F5 | Editar producto | Menú contextual (D3) → mismo formulario con el ID deshabilitado |
+| F6 | Eliminar producto | Opción del menú → modal de confirmación sobre `<dialog>` (D4) |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Extras: skeleton durante la carga, diseño responsive, mensajes de error y éxito (toasts), estado de error con
+"Reintentar", rutas con carga diferida y avatar con iniciales cuando el logo no carga.
 
-## Running unit tests
+### Validaciones del formulario
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+| Campo | Regla |
+|---|---|
+| ID | Requerido, de 3 a 10 caracteres, y que no exista (`GET /bp/products/verification`, con debounce) |
+| Nombre | Requerido, de 5 a 100 caracteres |
+| Descripción | Requerido, de 10 a 200 caracteres |
+| Logo | Requerido |
+| Fecha de liberación | Requerida, igual o posterior a hoy |
+| Fecha de revisión | Se calcula sola: exactamente un año después de la liberación (29/02 → 28/02) |
 
-## Running end-to-end tests
+## Arquitectura
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+El proyecto sigue **arquitectura limpia** con cuatro capas. Las dependencias siempre apuntan hacia el dominio:
 
-## Further help
+```
+presentation ──► application ──► domain ◄── infrastructure
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```
+src/app
+├── domain/                  # Negocio puro: sin Angular ni HTTP
+│   ├── models/              # Entidad Product
+│   ├── rules/               # Reglas: longitudes, fechas, revisión = liberación + 1 año, búsqueda
+│   ├── errors/              # Errores del dominio (no encontrado, ID duplicado, datos inválidos…)
+│   ├── repositories/        # Puerto ProductRepository (clase abstracta)
+│   └── utils/               # Fechas YYYY-MM-DD sin zona horaria
+├── application/             # Casos de uso: llevan los datos entre el repositorio y la UI
+│   └── use-cases/           # GetProducts, VerifyProductId, CreateProduct, UpdateProduct, DeleteProduct
+├── infrastructure/          # Conexión con el backend
+│   ├── http/                # ProductHttpRepository, DTOs, mappers y errores HTTP → errores del dominio
+│   └── infrastructure.providers.ts
+├── presentation/            # Todo lo de Angular
+│   ├── app.component.*, app.routes.ts
+│   ├── shared/              # header, toasts, modal, form-field, pipe de fechas, mensajes de error
+│   └── products/
+│       ├── state/           # ProductStore: estado de la vista con signals
+│       ├── validators/      # Reglas del dominio adaptadas a Angular Forms
+│       ├── components/      # Presentacionales: tabla, formulario, menú, avatar, skeleton
+│       ├── pages/           # Contenedores: listado y formulario (crear/editar)
+│       └── products.routes.ts
+├── app.config.ts            # Raíz de composición: conecta las capas
+└── architecture.spec.ts     # Prueba que falla si una capa importa lo que no debe
+```
 
+| Capa | Puede depender de | Angular |
+|---|---|---|
+| domain | nada (solo RxJS para el tipo `Observable`) | No |
+| application | domain | No |
+| infrastructure | domain | Solo `HttpClient` y DI |
+| presentation | application y domain, **nunca** infrastructure | Sí |
 
-/src/app/
-  ├── components/
-  │     ├── atoms/
-  │     │    ├── input-text/
-  │     │    │    └── input-text.component.ts/html/css
-  │     │    ├── button/
-  │     │    │    └── button.component.ts/html/css
-  │     ├── molecules/
-  │     │    ├── form-product/
-  │     │    │    └── form-product.component.ts/html/css
-  │     ├── organisms/
-  │     │    ├── product-table/
-  │     │    │    └── product-table.component.ts/html/css
-  ├── models/
-  │     └── product.model.ts
-  ├── services/
-  │     └── product.service.ts
-  ├── app.component.ts
-  └── app.module.ts
->>>>>>> d2293c1 (Primer commit)
+Decisiones principales:
+
+- **Inversión de dependencias.** El dominio define el puerto `ProductRepository`; la infraestructura lo
+  implementa con `ProductHttpRepository` y `app.config.ts` los conecta. Cambiar de backend solo toca la
+  infraestructura.
+- **Casos de uso sin framework.** Son clases TypeScript que reciben el repositorio por constructor. Crear y
+  editar validan las reglas del dominio antes de llamar al backend.
+- **Errores del dominio.** La infraestructura traduce los códigos HTTP (incluido el `206`, que en este
+  contrato significa datos inválidos) a errores como `ProductNotFoundError`
+  o `DuplicateProductIdError`, y la presentación los convierte en mensajes. Ningún `HttpErrorResponse` sale
+  de la infraestructura.
+- **Una sola fuente para las reglas.** Los validadores del formulario y los casos de uso usan las mismas
+  funciones de `domain/rules`.
+- **Regla de dependencias verificada.** `architecture.spec.ts` revisa los imports de cada capa en cada
+  ejecución de las pruebas.
+- **Contenedores y presentacionales.** Las páginas coordinan store, router y notificaciones. Los componentes
+  solo reciben `input()` y emiten `output()`, así que se prueban de forma aislada.
+- **Signals y zoneless.** Todo el estado de la UI usa signals y `OnPush`, por eso no hace falta zone.js.
+- **Fechas como texto `YYYY-MM-DD`.** Así se evita que `new Date('2026-12-14')` se interprete en UTC y caiga
+  en el día anterior en zonas como Ecuador (UTC-5).
+- **Accesibilidad.** Etiquetas asociadas a cada campo, `role="alert"` en los errores, un menú con roles ARIA
+  y un `<dialog>` nativo, que maneja el foco y la tecla Escape.
