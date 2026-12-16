@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { FormProductComponent } from '../components/form-product/form-product.component';
-import { ProductTableComponent } from '../components/product-table/product-table.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'lista', pathMatch: 'full' },
-  { path: 'lista', component: ProductTableComponent },
-  { path: 'crear', component: FormProductComponent },
-  { path: '**', redirectTo: 'lista' },
+  { path: '', pathMatch: 'full', redirectTo: 'productos' },
+  {
+    path: 'productos',
+    loadChildren: () => import('./products/products.routes').then((m) => m.PRODUCTS_ROUTES),
+  },
+  { path: '**', redirectTo: 'productos' },
 ];

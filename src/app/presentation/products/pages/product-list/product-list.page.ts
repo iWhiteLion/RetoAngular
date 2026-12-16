@@ -1,0 +1,51 @@
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { filterProducts } from '../../../../domain/rules/product.rules';
+import { toUserMessage } from '../../../shared/errors/error-message';
+import { ProductTableSkeletonComponent } from '../../components/product-table-skeleton/product-table-skeleton.component';
+import { ProductTableComponent } from '../../components/product-table/product-table.component';
+import { ProductStore } from '../../state/product.store';
+
+export const PAGE_SIZE_OPTIONS = [5, 10, 20] as const;
+
+@Component({
+  selector: 'app-product-list-page',
+  imports: [RouterLink, ProductTableComponent, ProductTableSkeletonComponent],
+  templateUrl: './product-list.page.html',
+  styleUrl: './product-list.page.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProductListPage implements OnInit {
+  protected readonly store = inject(ProductStore);
+
+  protected readonly pageSizeOptions = PAGE_SIZE_OPTIONS;
+  protected readonly searchTerm = signal('');
+  protected readonly pageSize = signal<number>(PAGE_SIZE_OPTIONS[0]);
+
+  protected readonly filteredProducts = computed(() =>
+    filterProducts(this.store.products(), this.searchTerm()),
+  );
+
+  protected readonly loadErrorMessage = computed(() => toUserMessage(this.store.error()));
+
+  protected readonly visibleProducts = computed(() =>
+    this.filteredProducts().slice(0, this.pageSize()),
+  );
+
+  ngOnInit(): void {
+    this.store.load();
+  }
+
+  protected onSearch(event: Event): void {
+    this.searchTerm.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onPageSizeChange(event: Event): void {
+    this.pageSize.set(Number((event.target as HTMLSelectElement).value));
+  }
+
+  protected retry(): void {
+    this.store.load();
+  }
+
+}
