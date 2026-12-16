@@ -1,29 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
+  it('renderiza el header, el contenido y el contenedor de mensajes', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+    await fixture.whenStable();
 
-  it(`should have the 'nombre-del-proyecto' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('nombre-del-proyecto');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, nombre-del-proyecto');
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('app-header')?.textContent).toContain('PICHINCHA');
+    expect(element.querySelector('main router-outlet')).not.toBeNull();
+    expect(element.querySelector('app-toast-container')).not.toBeNull();
   });
 });
