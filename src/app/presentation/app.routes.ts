@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { FormProductComponent } from './components/form-product/form-product.component';
-import { ProductTableComponent } from './components/product-table/product-table.component';
+import { FormProductComponent } from '../components/form-product/form-product.component';
+import { ProductTableComponent } from '../components/product-table/product-table.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'lista', pathMatch: 'full' },
