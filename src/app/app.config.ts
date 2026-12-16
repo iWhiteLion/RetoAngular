@@ -1,4 +1,4 @@
-import { ApplicationConfig, Provider, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, Provider, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { CreateProductUseCase } from './application/use-cases/create-product.use-case';
 import { DeleteProductUseCase } from './application/use-cases/delete-product.use-case';
@@ -26,7 +26,7 @@ function provideUseCases(...useCases: UseCaseType[]): Provider[] {
  */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideZonelessChangeDetection(),
     provideRouter(routes, withComponentInputBinding()),
     provideInfrastructure(),
     provideUseCases(
