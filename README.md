@@ -14,20 +14,37 @@ Resuelve el ejercicio técnico para el perfil **Senior** (funcionalidades F1 a F
 
 Requisitos: Node.js 20.19 o superior.
 
-```bash
-npm install
+1. Levanta el backend provisto para el reto (`repo-interview`). Queda en `http://localhost:3002/bp`:
 
-# 1. Backend local (http://localhost:3002/bp/products)
-npm run mock
+   ```bash
+   cd repo-interview
+   npm install
+   npm run start:dev
+   ```
 
-# 2. En otra terminal: la aplicación (http://localhost:4200)
-npm start
-```
+2. En otra terminal, levanta la aplicación en `http://localhost:4200`:
 
-> La API del enunciado (`tribu-ti-staffing-desarrollo-...azurefd.net`) responde `503`, así que el proyecto
-> incluye en `mock-server/` un backend Node sin dependencias que replica su contrato: mismos endpoints, header
-> `authorId` y códigos `200`, `206`, `400`, `401` y `404`. Para usar otra API basta con cambiar `apiUrl` en
-> `src/environments/environment.ts`.
+   ```bash
+   npm install
+   npm start
+   ```
+
+El backend no tiene CORS habilitado. Por eso, en desarrollo `ng serve` usa `proxy.conf.json` para redirigir las
+llamadas a `/bp` hacia `http://localhost:3002`, sin tocar el backend. Si cambia la URL del backend, se actualiza el
+`target` del proxy; si cambia la ruta base, `apiUrl` en `src/environments/environment.ts`.
+
+### Contrato del backend
+
+| Acción | Petición | Respuesta |
+|---|---|---|
+| Listar | `GET /bp/products` | `{ data: Product[] }` |
+| Verificar ID | `GET /bp/products/verification/:id` | `true` / `false` |
+| Crear | `POST /bp/products` | `{ message, data }` · `400` si el ID está duplicado o los datos son inválidos |
+| Editar | `PUT /bp/products/:id` | `{ message, data }` · `404` si no existe |
+| Eliminar | `DELETE /bp/products/:id` | `{ message }` · `404` si no existe |
+
+> El backend exige al menos 6 caracteres en `name`; el enunciado pide 5. El formulario sigue el enunciado, y si
+> el backend rechaza el nombre, la app muestra el error.
 
 ## Pruebas
 
@@ -56,7 +73,7 @@ Extras: skeleton durante la carga, diseño responsive, mensajes de error y éxit
 
 | Campo | Regla |
 |---|---|
-| ID | Requerido, de 3 a 10 caracteres, y que no exista (`GET /bp/products/verification`, con debounce) |
+| ID | Requerido, de 3 a 10 caracteres, y que no exista (`GET /bp/products/verification/:id`, con debounce) |
 | Nombre | Requerido, de 5 a 100 caracteres |
 | Descripción | Requerido, de 10 a 200 caracteres |
 | Logo | Requerido |
@@ -111,8 +128,7 @@ Decisiones principales:
   infraestructura.
 - **Casos de uso sin framework.** Son clases TypeScript que reciben el repositorio por constructor. Crear y
   editar validan las reglas del dominio antes de llamar al backend.
-- **Errores del dominio.** La infraestructura traduce los códigos HTTP (incluido el `206`, que en este
-  contrato significa datos inválidos) a errores como `ProductNotFoundError`
+- **Errores del dominio.** La infraestructura traduce los códigos HTTP a errores como `ProductNotFoundError`
   o `DuplicateProductIdError`, y la presentación los convierte en mensajes. Ningún `HttpErrorResponse` sale
   de la infraestructura.
 - **Una sola fuente para las reglas.** Los validadores del formulario y los casos de uso usan las mismas
