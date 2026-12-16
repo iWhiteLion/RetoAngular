@@ -1,0 +1,41 @@
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-brand);
+}
+
+.brand__icon {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  background-color: var(--color-primary);
+}
+
+.brand__icon::after {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: 0.45rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-top: 0.2rem solid var(--color-brand);
+  border-right: 0.2rem solid var(--color-brand);
+}
+
+.brand__text {
+  font-weight: 800;
+  font-size: 0.875rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}

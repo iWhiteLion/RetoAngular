@@ -4,7 +4,7 @@ import { Router, RouterModule } from '@angular/router';
 import { ProductService } from '../../services/product.service';
 import { Observable } from 'rxjs';
 import { Product } from '../../models/product.model';
-import { HeaderComponent } from '../header/header.component';
+import { HeaderComponent } from '../../presentation/shared/components/header/header.component';
 import { FormsModule } from '@angular/forms';
 
 @Component({

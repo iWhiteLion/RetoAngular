@@ -7,7 +7,7 @@ import { UpdateProductUseCase } from './application/use-cases/update-product.use
 import { VerifyProductIdUseCase } from './application/use-cases/verify-product-id.use-case';
 import { ProductRepository } from './domain/repositories/product.repository';
 import { provideInfrastructure } from './infrastructure/infrastructure.providers';
-import { routes } from './app.routes';
+import { routes } from './presentation/app.routes';
 
 type UseCaseType = new (repository: ProductRepository) => unknown;
 
