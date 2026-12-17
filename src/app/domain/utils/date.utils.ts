@@ -1,5 +1,8 @@
 const ISO_DATE_LENGTH = 10;
 
+/**
+ * Rellena un número con ceros a la izquierda para que tenga al menos dos dígitos.
+ */
 function pad(value: number): string {
   return String(value).padStart(2, '0');
 }

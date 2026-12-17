@@ -17,6 +17,9 @@ export class ProductHttpRepository extends ProductRepository {
   private readonly http = inject(HttpClient);
   private readonly url = `${environment.apiUrl}/products`;
 
+  /**
+   * Obtiene todos los productos desde el backend.
+   */
   getAll(): Observable<Product[]> {
     return this.http.get<ProductListResponseDto>(this.url).pipe(
       map(({ data }) => data.map(toProduct)),
@@ -24,10 +27,16 @@ export class ProductHttpRepository extends ProductRepository {
     );
   }
 
+  /**
+   * Verifica si un producto existe por su ID en el backend.
+   */
   existsById(id: string): Observable<boolean> {
     return this.http.get<boolean>(`${this.url}/verification/${encodeURIComponent(id)}`).pipe(mapHttpErrors());
   }
 
+  /**
+   * Crea un nuevo producto en el backend.
+   */
   create(product: Product): Observable<void> {
     return this.http.post(this.url, toProductDto(product)).pipe(
       map(() => undefined),
@@ -35,6 +44,9 @@ export class ProductHttpRepository extends ProductRepository {
     );
   }
 
+  /**
+   * Actualiza un producto existente en el backend.
+   */
   update(product: Product): Observable<void> {
     return this.http.put(this.byId(product.id), toProductDto(product)).pipe(
       map(() => undefined),
@@ -42,6 +54,9 @@ export class ProductHttpRepository extends ProductRepository {
     );
   }
 
+  /**
+   * Elimina un producto por su ID en el backend.
+   */
   delete(id: string): Observable<void> {
     return this.http.delete(this.byId(id)).pipe(
       map(() => undefined),
@@ -49,10 +64,19 @@ export class ProductHttpRepository extends ProductRepository {
     );
   }
 
+  /**
+   * Construye la URL para un producto específico por su ID.
+   */
   private byId(id: string): string {
     return `${this.url}/${encodeURIComponent(id)}`;
   }
 
+  /**
+   * Maneja errores de solicitud incorrecta (400) al crear un producto, diferenciando entre ID duplicado y otros errores de validación.
+   * @param error - Error HTTP recibido del backend.
+   * @param id - ID del producto que se intentó crear.
+   * @returns Una instancia de `DuplicateProductIdError` si el ID ya existe, o `InvalidProductError` para otros errores de validación.
+   */
   private badRequestOnCreate(error: HttpErrorResponse, id: string): Error {
     const body = error.error as ValidationErrorResponseDto | null;
     return body?.message?.includes(DUPLICATE_ID_MESSAGE)
@@ -61,6 +85,11 @@ export class ProductHttpRepository extends ProductRepository {
   }
 }
 
+/**
+ * Convierte un error HTTP de validación en una instancia de `InvalidProductError`, extrayendo los nombres de los campos que no pasaron la validación.
+ * @param error - Error HTTP recibido del backend.
+ * @returns Una instancia de `InvalidProductError` con los nombres de los campos inválidos.
+ */
 function invalidProduct(error: HttpErrorResponse): InvalidProductError {
   const body = error.error as ValidationErrorResponseDto | null;
   return new InvalidProductError(body?.errors?.map(({ property }) => property) ?? []);

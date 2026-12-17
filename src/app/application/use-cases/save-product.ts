@@ -3,7 +3,9 @@ import { InvalidProductError } from '../../domain/errors/product.errors';
 import { Product } from '../../domain/models/product.model';
 import { validateProduct } from '../../domain/rules/product.rules';
 
-/** Fuente de la fecha actual (`YYYY-MM-DD`); se inyecta para poder fijarla en pruebas. */
+/**
+ * Tipo de función que devuelve la fecha actual en formato ISO.
+ */
 export type Clock = () => string;
 
 /**
